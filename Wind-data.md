@@ -15,6 +15,13 @@ The turbulence model used by OpenRocket won't be changed: The turbulence intensi
 ## Implementation details
 By default, the current wind speed + direction is calculated at the current altitude by using a linear interpolation separatly in North/East direction. 
 
+With the command line option `w` or `wind` you can let `diana` visualize the wind data from the specified file, e.g., 
+```shell
+diana -w
+```
+creates the following figure
+![Example Wind Model Figure](https://github.com/SpaceTeam/ortools/blob/master/docs/wind_model_sample.jpeg)
+
 ## Where to get these data?
 Use aviation aloft data, or wind predictions from, e.g., windy.com
 
