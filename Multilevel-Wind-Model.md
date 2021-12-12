@@ -1,4 +1,10 @@
-## Setup
+## Multilevel Wind Model
+Wind data can be provided to calculate the wind speed and direction at the current altitude of the rocket. 
+This feature can be enabled by adding the `DataFile` to the section `WindModel` in the [configuration `ini`-file](Configuration-file).
+
+If no wind data is provided, the standard settings in the `ork` file are used.
+
+## Wind Data
 Wind data can be given in an additional text file, containing the following data in three columns separated by whitespace:
 
 - Altitude (in m)
