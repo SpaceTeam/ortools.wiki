@@ -1,3 +1,4 @@
+## Setup
 Wind data can be given in an additional text file, containing the following data in three columns separated by whitespace:
 
 - Altitude (in m)
@@ -8,9 +9,14 @@ See [examples/wind_model.txt](https://github.com/SpaceTeam/ortools/blob/master/e
 
 Add the path to this file to the `WindModel` section to the key `DataFile`
 
+## Turbulences
 The turbulence model used by OpenRocket won't be changed: The turbulence intensity set in the `ork` file will be applied to calculate the standard deviation of the pink noise model, using the average windspeed interpolated at the current height by the data given in DataFile.
 
-Where to get these data? Use aviation aloft data, or wind predictions from, e.g., windy.com
+## Implementation details
+By default, the current wind speed + direction is calculated at the current altitude by using a linear interpolation separatly in North/East direction. 
+
+## Where to get these data?
+Use aviation aloft data, or wind predictions from, e.g., windy.com
 
 - USA
    - copy data from
