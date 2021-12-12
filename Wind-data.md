@@ -4,11 +4,13 @@ Wind data can be given in an additional text file, containing the following data
 - Direction (in degree; where is the wind coming from, i.e., 0degree means northerly wind)
 - Wind speed (in m/s)
 
+See [examples/wind_model.txt](https://github.com/SpaceTeam/ortools/blob/master/examples/wind_model.txt).
+
 Add the path to this file to the `WindModel` section to the key `DataFile`
 
 The turbulence model used by OpenRocket won't be changed: The turbulence intensity set in the `ork` file will be applied to calculate the standard deviation of the pink noise model, using the average windspeed interpolated at the current height by the data given in DataFile.
 
-Where to get these data? Aviation aloft data, or wind predictions from, e.g., windy.com
+Where to get these data? Use aviation aloft data, or wind predictions from, e.g., windy.com
 
 - USA
    - copy data from
@@ -20,4 +22,4 @@ Where to get these data? Aviation aloft data, or wind predictions from, e.g., wi
    https://api.weather.gov/products/types/FD8/locations/US7 and
    https://api.weather.gov/products/types/FD1/locations/US1
 - Poland: https://awiacja.imgw.pl/en/airmet-2/#
-- worldwide: https://www.windy.com/39.984/-119.697?500h,39.592,-120.048,8,i:pressure
+- Worldwide: https://www.windy.com/39.984/-119.697?500h,39.592,-120.048,8,i:pressure
