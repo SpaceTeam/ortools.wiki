@@ -32,4 +32,4 @@
       - `IgnitionDelayDeltaNeg` (in s, optional)
       - `IgnitionDelayDeltaPos` (in s, iptional)
    - Section `WindModel` (optional)
-      - `DataFile` (optional): see [Wind Data](Wind-data)
+      - `DataFile` (optional): see [Wind Data](Wind-data). If no wind data is provided, the standard settings in the `ork` file are used.
