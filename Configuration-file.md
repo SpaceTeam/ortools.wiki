@@ -30,6 +30,6 @@
       - `NozzleCrossSection` (mm^2): Calculates thrust increase due to decreased ambient pressure. This is set via the nozzle diameter (set 0 to deactivate this feature).
    - Section `Ignition` (optional): Useful for rockets with more than one stage. Define the ignition event of the motors and the nominal delay in the `ork` file. A uniform distribution with the interval `(NominalDelay + IgnitionDelayDeltaNeg, NominalDelay + IgnitionDelayDeltaPos)` is then applied without changing the ignition event.
       - `IgnitionDelayDeltaNeg` (in s, optional)
-      - `IgnitionDelayDeltaPos` (in s, iptional)
+      - `IgnitionDelayDeltaPos` (in s, optional)
    - Section `WindModel` (optional)
       - `DataFile` (optional): see [Wind Data](Wind-data). If no wind data is provided, the standard settings in the `ork` file are used.
