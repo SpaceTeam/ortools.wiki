@@ -27,9 +27,12 @@
       - `CNFactor` (unitless): factor 1+f on original CN
    - Section `Propulsion`
       - `ThrustFactor` (unitless): Factor applied to thrust curve, factor 1+f on original value
-      - `NozzleCrossSection` (mm^2): Calculates motor's thrust increase due to decreased ambient pressure. This is set via the nozzle diameter, which is applied to both stages. (set 0 to deactivate this feature).
+      - `NozzleCrossSection` (mm^2): Used within the [thrust model](https://github.com/SpaceTeam/ortools/wiki/Configuration-file#notes-on-thrust-model). Thrust increase is parameterized via the nozzle diameter, which is applied for all stages. (set 0 to deactivate this feature).
    - Section `Ignition` (optional): Useful for rockets with more than one stage. Define the ignition event of the motors and the nominal delay in the `ork` file. A uniform distribution with the interval `(NominalDelay + IgnitionDelayDeltaNeg, NominalDelay + IgnitionDelayDeltaPos)` is then applied without changing the ignition event.
       - `IgnitionDelayDeltaNeg` (in s, optional)
       - `IgnitionDelayDeltaPos` (in s, optional)
    - Section `WindModel` (optional)
       - `DataFile` (optional): see [Wind Data](Wind-data). If no wind data is provided, the standard settings in the `ork` file are used.
+
+## Notes on thrust model
+Assuming that the nozzle of the rocket motor is optimized for low altitudes, the motor exhaust will be under-expanded at higher altitudes. Considering the ideal thrust equation `F=mdot*ve + (p_e-p_inf)*Ae`, the latter pressure differential component will increase the thrust in this condition. The thrust model used in `ortools` does not account for any efficiency losses due to the under-expansion and has to be considered by the user, e.g., by setting a lower nozzle exit area. More details can be found in [this report](http://rasaero.com/dloads/Departures%20from%20Ideal%20Performance.pdf)
