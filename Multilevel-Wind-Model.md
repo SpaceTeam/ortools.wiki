@@ -43,3 +43,43 @@ Use aviation aloft data, or wind predictions from, e.g., windy.com
    https://api.weather.gov/products/types/FD1/locations/US1
 - Poland: https://awiacja.imgw.pl/en/airmet-2/#
 - Worldwide: https://www.windy.com/39.984/-119.697?500h,39.592,-120.048,8,i:pressure
+
+Another elegant way is using [rocketpy](https://docs.rocketpy.org/en/latest/notebooks/environment_class_usage.html#GFS). The following code snipped generates a compatible file from GFS forcast for the given time and location
+
+```python
+from rocketpy import Environment
+import datetime
+import csv
+
+tomorrow = datetime.date.today() + datetime.timedelta(days=1)
+date_info = (tomorrow.year, tomorrow.month, tomorrow.day, 9) # Hour given in UTC time
+
+print("Tomorrow's date:", date_info)
+EnvGFS = Environment(railLength=6.1,
+                  date=date_info,
+                  latitude=-35.34692,
+                  longitude=-117.80815 )
+EnvGFS.setAtmosphericModel(type='Forecast', file='GFS')
+EnvGFS.allInfo()
+
+wind_alt = EnvGFS.height
+wind_speed = EnvGFS.windSpeed(wind_alt)
+print(wind_speed)
+wind_direction = EnvGFS.windDirection(wind_alt)
+print(wind_direction)
+with open("wind_GFS.txt", 'w', newline='') as csvfile:
+    resultwriter = csv.writer(csvfile, delimiter=' ')
+    resultwriter.writerow(["# altitude (m)",
+                        "wind direction (°)",
+                        "wind speed (m/s)",
+                        "direction std deviation (°)"])
+
+    for alt, direction, speed in zip(
+            wind_alt, wind_direction, wind_speed):
+
+        resultwriter.writerow([
+            "%.2f" % alt,
+            "%.2f" % direction,
+            "%.2f" % speed,
+            "%.2f" % 5.])
+```
