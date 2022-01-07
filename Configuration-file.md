@@ -15,7 +15,8 @@
       - `TiltMean` (degree, optional): consider that for the first simulation the values set in OR will be used
       - `Tilt` (degree)  
       - `AzimuthMean` (degree, 0 is north): consider that for the first simulation the values set in OR will be used
-      - `Azimuth` (degree)	   
+      - `Azimuth` (degree)	
+      - `Guidance` (degree): Clearance of rocket within launch rail    
    - Section `Staging` (optional): 
 	Useful for rockets with more than one stage. Define the staging event (burnout, launch, etc) and the nominal delay in the `ork` file. A uniform distribution with the interval
 	`(NominalDelay + StageSeparationDelayDeltaNeg, NominalDelay + StageSeparationDelayDeltaPos)` is then applied without changing the staging event.
@@ -27,6 +28,8 @@
       - `CNFactor` (unitless): factor 1+f on original CN
    - Section `Propulsion`
       - `ThrustFactor` (unitless): Factor applied to thrust curve, factor 1+f on original value
+      - `ThrustFactorMax` (unitless): Upper limit of factor
+      - `ThrustFactorMin` (unitless): Lower limit of factor
       - `NozzleCrossSection` (mm^2): Used within the [thrust model](https://github.com/SpaceTeam/ortools/wiki/Configuration-file#notes-on-thrust-model). Thrust increase is parameterized via the nozzle diameter, which is applied for all stages. (set 0 to deactivate this feature).
    - Section `Ignition` (optional): Useful for rockets with more than one stage. Define the ignition event of the motors and the nominal delay in the `ork` file. A uniform distribution with the interval `(NominalDelay + IgnitionDelayDeltaNeg, NominalDelay + IgnitionDelayDeltaPos)` is then applied without changing the ignition event.
       - `IgnitionDelayDeltaNeg` (in s, optional)
