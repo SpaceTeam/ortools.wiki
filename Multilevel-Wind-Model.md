@@ -5,11 +5,12 @@ This feature can be enabled by adding the `DataFile` to the section `WindModel` 
 If no wind data is provided, the standard settings in the `ork` file are used.
 
 ## Wind Data
-Wind data can be given in an additional text file, containing the following data in three columns separated by whitespace:
+Wind data can be given in an additional text file, containing the following data in four columns separated by whitespace:
 
 - Altitude (in m)
 - Direction (in degree; where is the wind coming from, i.e., 0degree means northerly wind)
 - Wind speed (in m/s)
+- Direction standard deviation (in degree)
 
 See [examples/wind_model.txt](https://github.com/SpaceTeam/ortools/blob/master/examples/wind_model.txt).
 
